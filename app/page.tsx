@@ -1040,6 +1040,15 @@ export default function HomePage() {
             <p className="text-xl text-gray-600">Complete your profile to start matching</p>
           </div>
           <div className="grid md:grid-cols-4 gap-6 mb-10">
+           <Card className="border-humsafar-200">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
+                  <Camera className="w-6 h-6 text-humsafar-600" />
+                </div>
+                <div className="font-semibold text-gray-800">Upload Photos</div>
+                <div className="text-sm text-gray-600">Add recent pictures</div>
+              </CardContent>
+            </Card>
             <Card className="border-humsafar-200">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
@@ -1049,15 +1058,7 @@ export default function HomePage() {
                 <div className="text-sm text-gray-600">Name, age, city and more</div>
               </CardContent>
             </Card>
-            <Card className="border-humsafar-200">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
-                  <Camera className="w-6 h-6 text-humsafar-600" />
-                </div>
-                <div className="font-semibold text-gray-800">Upload Photos</div>
-                <div className="text-sm text-gray-600">Add recent pictures</div>
-              </CardContent>
-            </Card>
+           
             <Card className="border-humsafar-200">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
