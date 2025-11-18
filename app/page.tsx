@@ -143,7 +143,7 @@ export default function HomePage() {
       title: "Find Your Perfect Life Partner",
       subtitle: "Join thousands of successful matches on Pakistan's most trusted matrimonial platform",
       image: "/wedding-couple-hero-1.jpg",
-      cta: "Start Your Journey",
+      cta: "Create Profile",
     },
     {
       id: 2,
@@ -232,6 +232,16 @@ export default function HomePage() {
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
+  }
+
+  const handleHeroCtaClick = (slideId: number) => {
+    if (slideId === 1) {
+      window.location.href = user ? '/dashboard' : '/auth'
+    } else if (slideId === 2) {
+      window.location.href = '/profiles'
+    } else {
+      window.location.href = '/success-stories'
+    }
   }
 
   useEffect(() => {
@@ -623,7 +633,7 @@ export default function HomePage() {
                   <div className="text-center text-white max-w-4xl px-4">
                     <h1 className="text-4xl md:text-6xl font-bold mb-6">{slide.title}</h1>
                     <p className="text-xl md:text-2xl mb-8 opacity-90">{slide.subtitle}</p>
-                    <Button size="lg" className="bg-humsafar-600 hover:bg-humsafar-700 text-lg px-8 py-3">
+                    <Button size="lg" className="bg-humsafar-600 hover:bg-humsafar-700 text-lg px-8 py-3" onClick={() => handleHeroCtaClick(slide.id)}>
                       {slide.cta}
                     </Button>
                   </div>
