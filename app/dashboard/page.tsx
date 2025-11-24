@@ -572,6 +572,26 @@ export default function DashboardPage() {
         }
       }
 
+      // 4. Fallback to Supabase Auth user metadata to autofill missing basics
+      try {
+        const { data: { user: authUser } } = await supabase.auth.getUser()
+        if (authUser?.user_metadata) {
+          const meta = authUser.user_metadata as any
+          finalProfileState = {
+            ...finalProfileState,
+            firstName: finalProfileState.firstName || meta.first_name || meta.given_name || (meta.full_name ? String(meta.full_name).split(" ")[0] : ""),
+            middleName: finalProfileState.middleName || meta.middle_name || "",
+            lastName: finalProfileState.lastName || meta.last_name || meta.family_name || (meta.full_name ? String(meta.full_name).split(" ").slice(1).join(" ") : ""),
+            phone: finalProfileState.phone || meta.phone || "",
+            dateOfBirth: finalProfileState.dateOfBirth || meta.date_of_birth || "",
+            gender: finalProfileState.gender || meta.gender || "",
+            city: finalProfileState.city || meta.city || "",
+          }
+        }
+      } catch (_) {
+        // ignore metadata fallback errors
+      }
+
       setProfileData(finalProfileState)
 
       // Fetch photos (this logic seems fine as it always fetches from DB)
@@ -651,6 +671,82 @@ export default function DashboardPage() {
     }
   }
 
+  const handleAutoFillAll = () => {
+    setProfileData({
+      firstName: "Ahmed",
+      middleName: "",
+      lastName: "Khan",
+      phone: "03001234567",
+      dateOfBirth: "1995-01-01",
+      gender: "male",
+      city: "Karachi",
+      religion: "Islam",
+      sect: "Sunni",
+      caste: "Rajput",
+      motherTongue: "Urdu",
+      maritalStatus: "single",
+      nationality: "Pakistani",
+      ethnicity: "South Asian",
+      height: "5ft 8in",
+      weight: "70kg",
+      bodyType: "Average",
+      complexion: "Fair",
+      eyeColor: "Brown",
+      hairColor: "Black",
+      wearHijab: "no",
+      country: "Pakistan",
+      state: "Sindh",
+      area: "Gulshan-e-Iqbal",
+      diet: "Non-vegetarian",
+      drink: "No",
+      smoke: "No",
+      livingSituation: "With family",
+      religiousValues: "Moderate",
+      readQuran: "Sometimes",
+      hafizQuran: "No",
+      polygamy: "No",
+      education: "Bachelors",
+      fieldOfStudy: "Computer Science",
+      customFieldOfStudy: "",
+      college: "NED University",
+      workingWith: "Private sector",
+      annualIncome: "100000 PKR/month",
+      occupation: "Software Engineer",
+      fatherOccupation: "Businessman",
+      motherOccupation: "Housewife",
+      brothers: "2",
+      brothersMarried: "1",
+      sisters: "1",
+      sistersMarried: "0",
+      familyType: "Nuclear",
+      familyValues: "Moderate",
+      haveChildren: "No",
+      wantChildren: "Yes",
+      houseOwnership: "Own",
+      houseOwner: "Father",
+      partnerAgeFrom: "22",
+      partnerAgeTo: "30",
+      partnerHeightFrom: "5ft 2in",
+      partnerHeightTo: "6ft 0in",
+      partnerEducation: "Bachelors",
+      partnerOccupation: "Any",
+      partnerIncome: "Any",
+      partnerLocation: "Pakistan",
+      partnerReligion: "Islam",
+      partnerSect: "Sunni",
+      partnerMaritalStatus: "single",
+      partnerHaveChildren: "No",
+      partnerReligiousValues: "Moderate",
+      partnerWearHijab: "Optional",
+      partnerPolygamy: "No",
+      about: "I am a software engineer from Karachi. Family-oriented and value honesty.",
+      lookingFor: "A compatible partner with shared values.",
+      hobbies: ["Reading", "Traveling", "Cooking"],
+      additionalInfo: "Open to relocating within Pakistan.",
+    })
+    saveDraftToStorage()
+  }
+
   // Function to check table structure
   const checkTableStructure = async () => {
     try {
@@ -695,8 +791,8 @@ export default function DashboardPage() {
 
       // Save profile data directly to user_profiles table
 
-      // Show saving message to user
-      setPhotoSuccessMessage("💾 Saving profile... Please wait.")
+      // Indicate saving started
+      setPhotoSuccessMessage("💾 Saving profile...")
 
       // Prepare profile payload with all fields
       const profilePayload = {
@@ -814,54 +910,54 @@ export default function DashboardPage() {
         return
       }
 
-      // Insert user subscription record only if it doesn't exist
-      try {
-        // Check if subscription record already exists
-        const { data: existingSubscription, error: subscriptionCheckError } = await supabase
-          .from("user_subscriptions")
-          .select("user_id")
-          .eq("user_id", uid)
-          .single()
-
-        if (subscriptionCheckError && subscriptionCheckError.code !== "PGRST116") {
-          // Profile saved but subscription check failed
-        } else if (existingSubscription) {
-          // User subscription data already exists, skipping subscription update
-        } else {
-          // Only create subscription if it doesn't exist
-          const currentTime = new Date().toISOString()
-          const subscriptionPayload = {
-            user_id: uid,
-            subscription_status: "free",
-            profile_status: "pending",
-            views_limit: 0,
-            verified_badge: false,
-            boost_profile: false,
-            created_at: currentTime,
-            updated_at: currentTime,
-          }
-
-          const { data: subscriptionData, error: subscriptionError } = await supabase
-            .from("user_subscriptions")
-            .insert(subscriptionPayload)
-
-          if (subscriptionError) {
-            // Profile saved but subscription creation failed
-          } else {
-            // Subscription data created
-          }
-        }
-      } catch (subscriptionUpsertError) {
-        // Profile saved but subscription operation failed
-      }
-
-      clearDraft()
+      // Stop spinner early once profile is saved
+      setIsSavingAll(false)
       setPhotoSuccessMessage("🎉 Profile saved successfully!")
 
-      // Refresh the page to show updated data
-      setTimeout(() => {
-        window.location.reload()
-      }, 1000)
+      // Insert user subscription record only if it doesn't exist (non-blocking)
+      ;(async () => {
+        try {
+          // Check if subscription record already exists
+          const { data: existingSubscription, error: subscriptionCheckError } = await supabase
+            .from("user_subscriptions")
+            .select("user_id")
+            .eq("user_id", uid)
+            .single()
+
+          if (subscriptionCheckError && subscriptionCheckError.code !== "PGRST116") {
+            // Profile saved but subscription check failed
+          } else if (existingSubscription) {
+            // User subscription data already exists, skipping subscription update
+          } else {
+            // Only create subscription if it doesn't exist
+            const currentTime = new Date().toISOString()
+            const subscriptionPayload = {
+              user_id: uid,
+              subscription_status: "free",
+              profile_status: "pending",
+              views_limit: 0,
+              verified_badge: false,
+              boost_profile: false,
+              created_at: currentTime,
+              updated_at: currentTime,
+            }
+
+            const { data: subscriptionData, error: subscriptionError } = await supabase
+              .from("user_subscriptions")
+              .insert(subscriptionPayload)
+
+            if (subscriptionError) {
+              // Profile saved but subscription creation failed
+            } else {
+              // Subscription data created
+            }
+          }
+        } catch (subscriptionUpsertError) {
+          // Profile saved but subscription operation failed
+        }
+      })()
+
+      clearDraft()
     } catch (error) {
       alert(`An unexpected error occurred: ${error}`)
     } finally {
@@ -1722,6 +1818,15 @@ export default function DashboardPage() {
                         Previous
                       </Button>
                       <div className="flex gap-3">
+                        {process.env.NODE_ENV !== "production" && (
+                          <Button
+                            onClick={handleAutoFillAll}
+                            variant="outline"
+                            className="w-full sm:w-auto px-4 sm:px-6 bg-white hover:bg-gray-50 border-humsafar-600 text-humsafar-600"
+                          >
+                            Add Demo Details
+                          </Button>
+                        )}
                         {!isLastTab(activeTab as TabKey) && (
                           <Button
                             onClick={handleNext}

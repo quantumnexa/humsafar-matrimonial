@@ -66,6 +66,7 @@ export default function ProfilesManagement() {
   const [dateFrom, setDateFrom] = useState<string>('');
   const [dateTo, setDateTo] = useState<string>('');
   const [dateFilterActive, setDateFilterActive] = useState<boolean>(false);
+  const [searchText, setSearchText] = useState<string>('');
   const router = useRouter();
 
   useEffect(() => {
@@ -94,32 +95,33 @@ export default function ProfilesManagement() {
     try {
       setLoading(true);
       
-      // Fetch profiles from user_subscriptions joined with user_profiles
       const { data, error } = await supabase
-        .from('user_subscriptions')
+        .from('user_profiles')
         .select(`
           user_id,
-          profile_status,
-          subscription_status,
+          first_name,
+          last_name,
+          email,
+          phone,
+          city,
+          age,
+          gender,
+          religion,
+          sect,
+          caste,
+          mother_tongue,
+          marital_status,
+          nationality,
+          ethnicity,
+          education,
+          field_of_study,
           created_at,
           updated_at,
-          user_profiles!inner (
-            first_name,
-            last_name,
-            email,
-            phone,
-            city,
-            age,
-            gender,
-            religion,
-            sect,
-            caste,
-            mother_tongue,
-            marital_status,
-            nationality,
-            ethnicity,
-            education,
-            field_of_study
+          user_subscriptions!left (
+            profile_status,
+            subscription_status,
+            created_at,
+            updated_at
           )
         `)
         .order('created_at', { ascending: false });
@@ -131,33 +133,31 @@ export default function ProfilesManagement() {
 
       // Transform the data to flatten the structure
       const transformedProfiles: ProfileData[] = data?.map(item => {
-        // Handle both array and object structure for user_profiles
-        const userProfile = Array.isArray(item.user_profiles) 
-          ? item.user_profiles[0] 
-          : item.user_profiles;
-        
+        const sub = Array.isArray((item as any).user_subscriptions)
+          ? (item as any).user_subscriptions[0]
+          : (item as any).user_subscriptions;
         return {
-          user_id: item.user_id,
-          profile_status: item.profile_status,
-          subscription_status: item.subscription_status,
-          first_name: userProfile?.first_name || '',
-          last_name: userProfile?.last_name || '',
-          email: userProfile?.email || '',
-          phone: userProfile?.phone || '',
-          city: userProfile?.city || '',
-          age: userProfile?.age || null,
-          gender: userProfile?.gender || '',
-          religion: userProfile?.religion || '',
-          sect: userProfile?.sect || '',
-          caste: userProfile?.caste || '',
-          mother_tongue: userProfile?.mother_tongue || '',
-          marital_status: userProfile?.marital_status || '',
-          nationality: userProfile?.nationality || '',
-          ethnicity: userProfile?.ethnicity || '',
-          education: userProfile?.education || '',
-          field_of_study: userProfile?.field_of_study || '',
-          created_at: item.created_at,
-          updated_at: item.updated_at
+          user_id: item.user_id as string,
+          profile_status: (sub?.profile_status ?? 'pending') as ProfileData['profile_status'],
+          subscription_status: sub?.subscription_status || '',
+          first_name: (item as any)?.first_name || '',
+          last_name: (item as any)?.last_name || '',
+          email: (item as any)?.email || '',
+          phone: (item as any)?.phone || '',
+          city: (item as any)?.city || '',
+          age: (item as any)?.age || null,
+          gender: (item as any)?.gender || '',
+          religion: (item as any)?.religion || '',
+          sect: (item as any)?.sect || '',
+          caste: (item as any)?.caste || '',
+          mother_tongue: (item as any)?.mother_tongue || '',
+          marital_status: (item as any)?.marital_status || '',
+          nationality: (item as any)?.nationality || '',
+          ethnicity: (item as any)?.ethnicity || '',
+          education: (item as any)?.education || '',
+          field_of_study: (item as any)?.field_of_study || '',
+          created_at: sub?.created_at || (item as any)?.created_at,
+          updated_at: sub?.updated_at || (item as any)?.updated_at
         };
       }) || [];
 
@@ -288,11 +288,16 @@ export default function ProfilesManagement() {
   const inRangeProfiles = (!dateFilterActive || !dateFrom || !dateTo)
     ? profiles
     : profiles.filter((p) => {
-        const created = new Date(p.created_at).getTime();
-        const fromTs = new Date(dateFrom).getTime();
-        const toTs = new Date(dateTo).getTime();
-        return created >= fromTs && created <= toTs;
-      });
+      const created = new Date(p.created_at).getTime();
+      const fromTs = new Date(dateFrom).getTime();
+      const toTs = new Date(dateTo).getTime();
+      return created >= fromTs && created <= toTs;
+    });
+
+  const nameFiltered = (dateFilterActive && dateFrom && dateTo ? inRangeProfiles : filteredProfiles).filter(p => {
+    const fullName = `${p.first_name} ${p.last_name}`.toLowerCase();
+    return fullName.includes(searchText.trim().toLowerCase());
+  });
 
   const signupOnlyCountDisplay = (!dateFilterActive || !dateFrom || !dateTo)
     ? signupOnlyCount
@@ -322,13 +327,17 @@ export default function ProfilesManagement() {
     try {
       setActionLoading(userId);
 
+      const now = new Date().toISOString()
+      const payload = {
+        user_id: userId,
+        profile_status: newStatus,
+        subscription_status: 'free',
+        updated_at: now,
+        created_at: now
+      }
       const { error } = await supabase
         .from('user_subscriptions')
-        .update({ 
-          profile_status: newStatus,
-          updated_at: new Date().toISOString()
-        })
-        .eq('user_id', userId);
+        .upsert(payload, { onConflict: 'user_id' })
 
       if (error) {
         console.error('Error updating profile status:', error);
@@ -729,32 +738,46 @@ export default function ProfilesManagement() {
           </div>
           {/* View Controls */}
           <div className="flex items-center justify-between mb-4">
-            <div className="text-sm text-gray-600">Toggle view</div>
-            <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
-              <Button
-                variant={viewMode === 'grid' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setViewMode('grid')}
-                className={`flex items-center gap-1 px-3 py-1 text-xs transition-all duration-200 ${
-                  viewMode === 'grid'
-                    ? 'bg-humsafar-600 hover:bg-humsafar-700 text-white shadow-sm'
-                    : 'text-gray-600 hover:bg-white hover:text-humsafar-600'
-                }`}
-              >
-                Grid
-              </Button>
-              <Button
-                variant={viewMode === 'list' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setViewMode('list')}
-                className={`flex items-center gap-1 px-3 py-1 text-xs transition-all duration-200 ${
-                  viewMode === 'list'
-                    ? 'bg-humsafar-600 hover:bg-humsafar-700 text-white shadow-sm'
-                    : 'text-gray-600 hover:bg-white hover:text-humsafar-600'
-                }`}
-              >
-                List
-              </Button>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-gray-600">Toggle view</span>
+              <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
+                <Button
+                  variant={viewMode === 'grid' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setViewMode('grid')}
+                  className={`flex items-center gap-1 px-3 py-1 text-xs transition-all duration-200 ${
+                    viewMode === 'grid'
+                      ? 'bg-humsafar-600 hover:bg-humsafar-700 text-white shadow-sm'
+                      : 'text-gray-600 hover:bg-white hover:text-humsafar-600'
+                  }`}
+                >
+                  Grid
+                </Button>
+                <Button
+                  variant={viewMode === 'list' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setViewMode('list')}
+                  className={`flex items-center gap-1 px-3 py-1 text-xs transition-all duration-200 ${
+                    viewMode === 'list'
+                      ? 'bg-humsafar-600 hover:bg-humsafar-700 text-white shadow-sm'
+                      : 'text-gray-600 hover:bg-white hover:text-humsafar-600'
+                  }`}
+                >
+                  List
+                </Button>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                placeholder="Search name..."
+                className="border border-gray-300 rounded px-3 py-2 text-sm w-56"
+              />
+              {searchText && (
+                <Button size="sm" variant="outline" onClick={() => setSearchText('')} className="border-humsafar-500 text-humsafar-600">Clear</Button>
+              )}
             </div>
           </div>
           {/* Tab Navigation */}
@@ -877,7 +900,7 @@ export default function ProfilesManagement() {
               <CardDescription>Manage profile approval status and view profile details</CardDescription>
             </CardHeader>
             <CardContent>
-              {subsetFiltered.length === 0 ? (
+              {nameFiltered.length === 0 ? (
                 <div className="text-center py-8">
                   <Users className="h-12 w-12 text-humsafar-400 mx-auto mb-4" />
                   <p className="text-humsafar-600">No profiles found matching your criteria</p>
@@ -898,7 +921,7 @@ export default function ProfilesManagement() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {subsetFiltered.map((profile) => (
+                      {nameFiltered.map((profile) => (
                         <TableRow key={profile.user_id}>
                           <TableCell className="text-sm font-medium">{profile.first_name} {profile.last_name}</TableCell>
                           <TableCell className="text-sm">{profile.email}</TableCell>
@@ -928,7 +951,7 @@ export default function ProfilesManagement() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {subsetFiltered.map((profile) => {
+                  {nameFiltered.map((profile) => {
                     // Calculate profile completion percentage
                   const calculateProfileCompletion = (profile: ProfileData) => {
                       const fields = [
