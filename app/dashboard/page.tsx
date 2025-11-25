@@ -637,7 +637,7 @@ export default function DashboardPage() {
   }, [])
 
   // Tab order and navigation
-  const tabOrder = ["photos", "basic", "lifestyle", "education", "family", "partner", "settings"] as const
+  const tabOrder = ["photos", "basic","education","partner", "settings"] as const
   type TabKey = (typeof tabOrder)[number]
   const getNextTab = (tab: TabKey): TabKey | null => {
     const idx = tabOrder.indexOf(tab)
@@ -1574,14 +1574,14 @@ export default function DashboardPage() {
                     <span className="hidden sm:inline">Basic Info</span>
                     <span className="sm:hidden text-xs">Basic</span>
                   </TabsTrigger>
-                  <TabsTrigger
+                  {/* <TabsTrigger
                     value="lifestyle"
                     className={`flex items-center gap-2 transition-all duration-300 flex-shrink-0 px-4 py-3 md:px-3 md:py-2 rounded-lg text-sm font-medium whitespace-nowrap min-w-[80px] md:min-w-0 ${activeTab === "lifestyle" ? "bg-white text-humsafar-500 font-semibold shadow-lg scale-105" : "hover:bg-humsafar-400 hover:scale-102 active:scale-95"}`}
                   >
                     <Heart className="w-4 h-4 flex-shrink-0" />
                     <span className="hidden sm:inline">Lifestyle</span>
                     <span className="sm:hidden text-xs">Life</span>
-                  </TabsTrigger>
+                  </TabsTrigger> */}
                   <TabsTrigger
                     value="education"
                     className={`flex items-center gap-2 transition-all duration-300 flex-shrink-0 px-4 py-3 md:px-3 md:py-2 rounded-lg text-sm font-medium whitespace-nowrap min-w-[80px] md:min-w-0 ${activeTab === "education" ? "bg-white text-humsafar-500 font-semibold shadow-lg scale-105" : "hover:bg-humsafar-400 hover:scale-102 active:scale-95"}`}
@@ -1590,14 +1590,14 @@ export default function DashboardPage() {
                     <span className="hidden sm:inline">Career</span>
                     <span className="sm:hidden text-xs">Career</span>
                   </TabsTrigger>
-                  <TabsTrigger
+                  {/* <TabsTrigger
                     value="family"
                     className={`flex items-center gap-2 transition-all duration-300 flex-shrink-0 px-4 py-3 md:px-3 md:py-2 rounded-lg text-sm font-medium whitespace-nowrap min-w-[80px] md:min-w-0 ${activeTab === "family" ? "bg-white text-humsafar-500 font-semibold shadow-lg scale-105" : "hover:bg-humsafar-400 hover:scale-102 active:scale-95"}`}
                   >
                     <Users className="w-4 h-4 flex-shrink-0" />
                     <span className="hidden sm:inline">Family</span>
                     <span className="sm:hidden text-xs">Family</span>
-                  </TabsTrigger>
+                  </TabsTrigger> */}
                   <TabsTrigger
                     value="partner"
                     className={`flex items-center gap-2 transition-all duration-300 flex-shrink-0 px-4 py-3 md:px-3 md:py-2 rounded-lg text-sm font-medium whitespace-nowrap min-w-[80px] md:min-w-0 ${activeTab === "partner" ? "bg-white text-humsafar-500 font-semibold shadow-lg scale-105" : "hover:bg-humsafar-400 hover:scale-102 active:scale-95"}`}
@@ -1962,14 +1962,14 @@ export default function DashboardPage() {
                               placeholder="e.g., Rajput, Sheikh, Arain, Jatt"
                             />
                           </div>
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Mother Tongue</label>
                             <Input
                               value={profileData.motherTongue}
                               onChange={(e) => handleInputChange("motherTongue", e.target.value)}
                               placeholder="e.g., Urdu, Punjabi, English, Arabic"
                             />
-                          </div>
+                          </div> */}
                           <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Marital Status</label>
                             <Input
@@ -1985,7 +1985,7 @@ export default function DashboardPage() {
                               placeholder="e.g., Never Married, Divorced, Widowed, Separated"
                             />
                           </div>
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Have Children</label>
                             <Select
                               value={profileData.haveChildren}
@@ -1999,12 +1999,11 @@ export default function DashboardPage() {
                                 <SelectItem value="no">No</SelectItem>
                               </SelectContent>
                             </Select>
-                          </div>
+                          </div> */}
                         </div>
                       </div>
 
-                      {/* Physical Appearance */}
-                      <div>
+                      {/* <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Physical Appearance</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                           <div>
@@ -2023,8 +2022,8 @@ export default function DashboardPage() {
                               onChange={(e) => handleInputChange("weight", e.target.value)}
                               placeholder="Enter weight in kg"
                             />
-                          </div>
-                          <div>
+                          </div> 
+                        <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Body Type</label>
                             <Input
                               value={profileData.bodyType}
@@ -2051,7 +2050,7 @@ export default function DashboardPage() {
                             </div>
                           )}
                         </div>
-                      </div>
+                      </div>  */}
 
                       {/* Location */}
                       <div>
@@ -2065,14 +2064,14 @@ export default function DashboardPage() {
                               placeholder="e.g., Pakistan, India, UAE, USA, UK"
                             />
                           </div>
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">State/Province</label>
                             <Input
                               value={profileData.state}
                               onChange={(e) => handleInputChange("state", e.target.value)}
                               placeholder="e.g., Punjab, Sindh, KPK, Balochistan"
                             />
-                          </div>
+                          </div> */}
                           <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">City</label>
                             <Input
@@ -2081,7 +2080,7 @@ export default function DashboardPage() {
                               placeholder="e.g., Karachi, Lahore, Islamabad, Rawalpindi"
                             />
                           </div>
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Area</label>
                             <Input
                               value={profileData.area}
@@ -2096,15 +2095,15 @@ export default function DashboardPage() {
                               onChange={(e) => handleInputChange("nationality", e.target.value)}
                               placeholder="e.g., Pakistani, Indian, American, British"
                             />
-                          </div>
-                          <div>
+                          </div> */}
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Ethnicity</label>
                             <Input
                               value={profileData.ethnicity}
                               onChange={(e) => handleInputChange("ethnicity", e.target.value)}
                               placeholder="e.g., Punjabi, Sindhi, Pashtun, Baloch"
                             />
-                          </div>
+                          </div> */}
                         </div>
                       </div>
                       {/* Navigation Buttons - Always Visible */}
@@ -2141,12 +2140,12 @@ export default function DashboardPage() {
                 </TabsContent>
 
                 {/* Lifestyle Tab - SECTION 2 */}
-                <TabsContent value="lifestyle" className="space-y-6">
+                {/* <TabsContent value="lifestyle" className="space-y-6">
                   <div>
                     <h3 className="text-xl font-semibold text-gray-800 mb-6">Lifestyle & Values</h3>
 
                     <div className="space-y-6">
-                      {/* Living & Habits */}
+                      Living & Habits
                       <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Living & Habits</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
@@ -2185,7 +2184,7 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
-                      {/* Religious Values */}
+                      Religious Values
                       <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Religious Values</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
@@ -2223,7 +2222,7 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
-                      {/* Interests & Hobbies */}
+                      Interests & Hobbies
                       <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Interests & Hobbies</h4>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -2242,7 +2241,7 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
-                      {/* About Me */}
+                      About Me
                       <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">About Me</h4>
                         <Textarea
@@ -2254,7 +2253,7 @@ export default function DashboardPage() {
                         />
                         <p className="text-sm text-gray-500 mt-2">{profileData.about.length}/500 characters</p>
                       </div>
-                      {/* Navigation Buttons - SECTION 3 */}
+                      Navigation Buttons - SECTION 3
                       <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 mt-6 p-4 border-t border-gray-200 rounded-lg">
                         <Button
                           onClick={handlePrev}
@@ -2277,7 +2276,7 @@ export default function DashboardPage() {
                       </div>
                     </div>
                   </div>
-                </TabsContent>
+                </TabsContent> */}
 
                 {/* Education & Career Tab - SECTION 3 */}
                 <TabsContent value="education" className="space-y-6">
@@ -2306,14 +2305,14 @@ export default function DashboardPage() {
                             />
                           </div>
 
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">College/University</label>
                             <Input
                               value={profileData.college}
                               onChange={(e) => handleInputChange("college", e.target.value)}
                               placeholder="Enter college/university name"
                             />
-                          </div>
+                          </div> */}
                         </div>
                       </div>
 
@@ -2321,7 +2320,7 @@ export default function DashboardPage() {
                       <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Career</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Employment Type</label>
                             <Select
                               value={profileData.workingWith}
@@ -2340,7 +2339,7 @@ export default function DashboardPage() {
                                 <SelectItem value="other">Other</SelectItem>
                               </SelectContent>
                             </Select>
-                          </div>
+                          </div> */}
                           <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Annual Income</label>
                             <Input
@@ -2377,12 +2376,12 @@ export default function DashboardPage() {
                 </TabsContent>
 
                 {/* Family Tab - SECTION 4 */}
-                <TabsContent value="family" className="space-y-6">
+                {/* <TabsContent value="family" className="space-y-6">
                   <div>
                     <h3 className="text-xl font-semibold text-gray-800 mb-6">Family Details</h3>
 
                     <div className="space-y-6">
-                      {/* Family Background */}
+                     
                       <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Family Background</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
@@ -2450,7 +2449,7 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
-                      {/* House Ownership */}
+                    
                       <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">House Ownership</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
@@ -2497,7 +2496,7 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
-                      {/* Navigation Buttons - Always Visible */}
+                   
                       <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 mt-6 p-4 border-t border-gray-200 rounded-lg">
                         <Button
                           onClick={handlePrev}
@@ -2520,7 +2519,7 @@ export default function DashboardPage() {
                       </div>
                     </div>
                   </div>
-                </TabsContent>
+                </TabsContent> */}
 
                 {/* Partner Preferences Tab - SECTION 5 */}
                 <TabsContent value="partner" className="space-y-6">
@@ -2593,14 +2592,14 @@ export default function DashboardPage() {
                               />
                             </div>
                           )}
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
                             <Input
                               value={profileData.partnerLocation}
                               onChange={(e) => handleInputChange("partnerLocation", e.target.value)}
                               placeholder="Preferred cities (comma separated)"
                             />
-                          </div>
+                          </div> */}
                         </div>
                       </div>
 
@@ -2632,15 +2631,15 @@ export default function DashboardPage() {
                               placeholder="e.g., Never Married, Divorced, Widowed, Any"
                             />
                           </div>
-                          <div>
+                          {/* <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Religious Values</label>
                             <Input
                               value={profileData.partnerReligiousValues}
                               onChange={(e) => handleInputChange("partnerReligiousValues", e.target.value)}
                               placeholder="e.g., Very Religious, Religious, Somewhat Religious, Any"
                             />
-                          </div>
-                          {profileData.gender === "male" && (
+                          </div> */}
+                          {/* {profileData.gender === "male" && (
                             <div>
                               <label className="block text-sm font-medium text-gray-700 mb-2">
                                 Partner should wear Hijab?
@@ -2659,8 +2658,8 @@ export default function DashboardPage() {
                                 </SelectContent>
                               </Select>
                             </div>
-                          )}
-                          {profileData.gender === "female" && (
+                          )} */}
+                          {/* {profileData.gender === "female" && (
                             <div>
                               <label className="block text-sm font-medium text-gray-700 mb-2">
                                 Do you support partner's polygamy?
@@ -2679,8 +2678,8 @@ export default function DashboardPage() {
                                 </SelectContent>
                               </Select>
                             </div>
-                          )}
-                          {profileData.gender === "male" && (
+                          )} */}
+                          {/* {profileData.gender === "male" && (
                             <div>
                               <label className="block text-sm font-medium text-gray-700 mb-2">
                                 Do you support polygamy?
@@ -2699,12 +2698,12 @@ export default function DashboardPage() {
                                 </SelectContent>
                               </Select>
                             </div>
-                          )}
+                          )} */}
                         </div>
                       </div>
 
                       {/* Children Preferences */}
-                      <div>
+                      {/* <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Children Preferences</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                           <div>
@@ -2724,10 +2723,10 @@ export default function DashboardPage() {
                             </Select>
                           </div>
                         </div>
-                      </div>
+                      </div> */}
 
                       {/* Additional Information */}
-                      <div>
+                      {/* <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">Additional Information</h4>
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">Extra Details</label>
@@ -2742,10 +2741,10 @@ export default function DashboardPage() {
                             {(profileData.additionalInfo || "").length}/500 characters
                           </p>
                         </div>
-                      </div>
+                      </div> */}
 
                       {/* What I'm Looking For */}
-                      <div>
+                      {/* <div>
                         <h4 className="text-lg font-semibold text-gray-700 mb-4">What I'm Looking For</h4>
                         <Textarea
                           value={profileData.lookingFor}
@@ -2755,7 +2754,7 @@ export default function DashboardPage() {
                           className="resize-none"
                         />
                         <p className="text-sm text-gray-500 mt-2">{profileData.lookingFor.length}/500 characters</p>
-                      </div>
+                      </div> */}
                       {/* Navigation Buttons - Always Visible */}
                       <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 mt-6 p-4 border-t border-gray-200 rounded-lg">
                         <Button
