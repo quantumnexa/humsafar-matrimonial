@@ -143,7 +143,7 @@ export default function HomePage() {
       title: "Find Your Perfect Life Partner",
       subtitle: "Join thousands of successful matches on Pakistan's most trusted matrimonial platform",
       image: "/wedding-couple-hero-1.jpg",
-      cta: "Create Profile",
+      cta: "Start Your Journey",
     },
     {
       id: 2,
@@ -232,16 +232,6 @@ export default function HomePage() {
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
-  }
-
-  const handleHeroCtaClick = (slideId: number) => {
-    if (slideId === 1) {
-      window.location.href = user ? '/dashboard' : '/auth'
-    } else if (slideId === 2) {
-      window.location.href = '/profiles'
-    } else {
-      window.location.href = '/success-stories'
-    }
   }
 
   useEffect(() => {
@@ -633,7 +623,7 @@ export default function HomePage() {
                   <div className="text-center text-white max-w-4xl px-4">
                     <h1 className="text-4xl md:text-6xl font-bold mb-6">{slide.title}</h1>
                     <p className="text-xl md:text-2xl mb-8 opacity-90">{slide.subtitle}</p>
-                    <Button size="lg" className="bg-humsafar-600 hover:bg-humsafar-700 text-lg px-8 py-3" onClick={() => handleHeroCtaClick(slide.id)}>
+                    <Button size="lg" className="bg-humsafar-600 hover:bg-humsafar-700 text-lg px-8 py-3">
                       {slide.cta}
                     </Button>
                   </div>
@@ -1040,15 +1030,6 @@ export default function HomePage() {
             <p className="text-xl text-gray-600">Complete your profile to start matching</p>
           </div>
           <div className="grid md:grid-cols-4 gap-6 mb-10">
-           <Card className="border-humsafar-200">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
-                  <Camera className="w-6 h-6 text-humsafar-600" />
-                </div>
-                <div className="font-semibold text-gray-800">Upload Photos</div>
-                <div className="text-sm text-gray-600">Add recent pictures</div>
-              </CardContent>
-            </Card>
             <Card className="border-humsafar-200">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
@@ -1058,7 +1039,15 @@ export default function HomePage() {
                 <div className="text-sm text-gray-600">Name, age, city and more</div>
               </CardContent>
             </Card>
-           
+            <Card className="border-humsafar-200">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
+                  <Camera className="w-6 h-6 text-humsafar-600" />
+                </div>
+                <div className="font-semibold text-gray-800">Upload Photos</div>
+                <div className="text-sm text-gray-600">Add recent pictures</div>
+              </CardContent>
+            </Card>
             <Card className="border-humsafar-200">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-humsafar-100 flex items-center justify-center">
